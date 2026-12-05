@@ -1,0 +1,10 @@
+<strong>Income List:</strong><br>
+<ul>
+  @for (income of incomesList; track income.id) {
+    <li>
+      <strong>{{ income.source }}</strong><br>
+      Amount: ${{ income.amount | number:'1.2-2' }}<br>
+      Date: {{ income.date | date:'mediumDate' }}
+    </li> <br>
+  }
+</ul>

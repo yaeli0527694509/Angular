@@ -1,0 +1,11 @@
+<strong>Customer List:</strong><br>
+
+<ul>
+@for (customer of customersList; track customer.id) {
+    <li>
+    <strong>{{ customer.name }}</strong><br>
+    Email: {{ customer.email }}<br>
+    Phone: {{ customer.phone }}
+</li> <br>
+}
+</ul>

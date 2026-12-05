@@ -18,10 +18,20 @@
 
 <!-- <app-parent-lesson5></app-parent-lesson5>  שיעור 5-->
 
-<app-lesson6></app-lesson6>
-
 <!-- <a routerLink="/marks"></a>  שיעור 2-->
 <!-- <router-outlet></router-outlet>   שיעור 4-->
 
 
+<!-- שיעור 8 -->
+<strong>Choose The Permission Granted:</strong><br><br>
 
+<button (click)="ManagerPermission()">Manager</button>
+<button (click)="secretaryPermission()">secretary</button> <br><br>
+
+@if (permissionGranted()) {
+  <app-incomes-lesson8 />
+} @else if (permissionGranted() === false) {
+  <app-customers-lesson8 />
+} @else {
+  <p>Please choose Manager or secretary.</p>
+}

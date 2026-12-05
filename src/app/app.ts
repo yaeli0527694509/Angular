@@ -1,36 +1,38 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { Lesson6 } from './lesson6/lesson6';
+import { Component, signal } from '@angular/core';
+import { RequestDistanceLesson7 } from './request-distance-lesson7/request-distance-lesson7';
+import { IncomesLesson8 } from './incomes-lesson8/incomes-lesson8';
+import { CustomersLesson8 } from './customers-lesson8/customers-lesson8';
 
 @Component({
-  imports: [RouterOutlet, FormsModule, Lesson6],
+  imports: [CustomersLesson8, IncomesLesson8],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 
 export class App {
-  private readonly router = inject(Router);
 
-  title = 'גישה להתקנת תוכנות לימודיות על המחשב';
-  id: number | null = null;
+  // שיעור 8
+  permissionGranted = signal<boolean | null>(null);
 
-  question = signal(false);
-
-  onQuestionChange(event: Event): void {
-    this.question.set((event.target as HTMLInputElement).checked);
+  getPermission(): Promise<void> {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve();
+      }, 1000);
+    });
   }
 
+  async ManagerPermission(): Promise<void> {
+    await this.getPermission();
+    this.permissionGranted.set(true);
+  }
 
-  // enterMarks(): void {  שיעור 2 
-  // enterParentLesson4(): void {   // parent-lesson4 פונקציה שמנווטת את התצוגה לדף
-  //   if (this.question()) {
-  //     // void this.router.navigate(['/marks']);   שיעור 2
-  //     void this.router.navigate(['/parent-lesson4']);
-  //   }
-  // }
-  
+  async secretaryPermission(): Promise<void> {
+    await this.getPermission();
+    this.permissionGranted.set(false);
+  }
+
 }
 
 
