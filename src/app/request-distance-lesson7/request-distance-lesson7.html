@@ -1,0 +1,92 @@
+<!-- עוטף את הטופס ומחיל עליו כיוון כתיבה ושפה לפי ערכי הקומפוננטה. -->
+<main class="request-page" [attr.dir]="direction()" [attr.lang]="language() === 'He' ? 'he' : 'en'">
+  <!-- מציג כותרת בעברית או באנגלית לפי השפה שנבחרה. -->
+  <h1>{{ isHebrew() ? 'בקשת סיוע' : 'Request for assistance' }}</h1>
+
+  <!-- מפעיל את onSubmit כשהמשתמש שולח את הטופס. -->
+  <form (ngSubmit)="onSubmit()">
+
+    <!-- מארגן את שדה השם יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית לשדה השם בהתאם לשפה. -->
+      <label for="name">{{ isHebrew() ? 'שם' : 'Name' }}</label>
+      <!-- קולט שם, מקשר אותו למשתנה name ומחייב מילוי. -->
+      <input id="name" type="text" [(ngModel)]="name" name="name" required>
+    <!-- מסיים את קבוצת שדה השם. -->
+    </div>
+
+    <!-- מארגן את שדה הטלפון יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית לשדה הטלפון בהתאם לשפה. -->
+      <label for="phone">{{ isHebrew() ? 'טלפון' : 'Phone' }}</label>
+      <!-- קולט מספר טלפון, מציג מקלדת מתאימה במכשירים ניידים ומחייב מילוי. -->
+      <input id="phone" type="tel" inputmode="tel" [(ngModel)]="phone" name="phone" required>
+    <!-- מסיים את קבוצת שדה הטלפון. -->
+    </div>
+
+    <!-- מארגן את שדה הכתובת יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית לשדה הכתובת בהתאם לשפה. -->
+      <label for="address">{{ isHebrew() ? 'כתובת' : 'Address' }}</label>
+      <!-- קולט כתובת ומקשר אותה למשתנה address. -->
+      <input id="address" type="text" [(ngModel)]="address" name="address">
+    <!-- מסיים את קבוצת שדה הכתובת. -->
+    </div>
+
+    <!-- מארגן את שדה מספר הילדים יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית למספר הילדים בהתאם לשפה. -->
+      <label for="numberOfChildren">{{ isHebrew() ? 'מספר ילדים' : 'Number of children' }}</label>
+      <!-- קולט מספר ילדים שאינו שלילי ומקשר אותו למשתנה numberOfChildren. -->
+      <input id="numberOfChildren" type="number" min="0" [(ngModel)]="numberOfChildren" name="numberOfChildren">
+    <!-- מסיים את קבוצת מספר הילדים. -->
+    </div>
+
+    <!-- מארגן את שדה ההכנסה יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית להכנסה הממוצעת לנפש בהתאם לשפה. -->
+      <label for="averageIncome">{{ isHebrew() ? 'הכנסה ממוצעת לנפש' : 'Average income per person' }}</label>
+      <!-- קולט הכנסה מספרית שאינה שלילית ומקשר אותה למשתנה averageIncome. -->
+      <input id="averageIncome" type="number" min="0" [(ngModel)]="averageIncome" name="averageIncome">
+    <!-- מסיים את קבוצת ההכנסה. -->
+    </div>
+
+    <!-- מארגן את שדה ההערות יחד עם התווית שלו. -->
+    <div class="field">
+      <!-- מציג תווית להערות בהתאם לשפה. -->
+      <label for="comments">{{ isHebrew() ? 'הערות' : 'Comments' }}</label>
+      <!-- מאפשר להזין הערות ומקשר אותן למשתנה comments. -->
+      <textarea id="comments" rows="4" [(ngModel)]="comments" name="comments"></textarea>
+    <!-- מסיים את קבוצת ההערות. -->
+    </div>
+
+
+    <!-- לבחירת אפשרות הצגת שפה -->
+    <label for="language">{{ isHebrew() ? 'בחר שפה' : 'Choose language' }}</label>
+    <select
+      id="language"
+      [ngModel]="language()"
+      (ngModelChange)="setLanguage($event)"
+      name="language"
+    >
+      <option value="He">עברית</option>
+      <!-- מגדיר את האפשרות לבחור אנגלית וסוגר את תג האפשרות כראוי. -->
+      <option value="En">English</option>
+    </select>
+    <!-- לבחירת אפשרות הצגת שפה -->
+
+
+    <!-- שולח את הטופס ומציג את הטקסט המתאים לשפה. -->
+    <button type="submit">{{ isHebrew() ? 'שלח' : 'Submit' }}</button>
+    
+  <!-- מסיים את הטופס. -->
+  </form>
+
+  <!-- מציג הודעת סטטוס רק כאשר submissionMessage אינו ריק. -->
+  @if (submissionMessage()) {
+    <!-- מציג את הודעת השירות ומכריז עליה לקוראי מסך כהודעת מצב. -->
+    <p class="success" role="status">{{ submissionMessage() }}</p>
+  <!-- מסיים את תנאי הצגת הודעת המצב. -->
+  }
+<!-- מסיים את העוטף הראשי של העמוד. -->
+</main>

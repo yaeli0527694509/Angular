@@ -1,0 +1,54 @@
+/* מאפשר לקומפוננטה להופיע כרכיב בלוק בדף. */
+:host {
+  display: block;
+}
+
+/* מגדיר רוחב, ריווח, גופן וכיוון ברירת מחדל לאזור הבקשה. */
+.request-page {
+  max-width: 32rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  font-family: Arial, sans-serif;
+}
+
+/* מסדר את שדות הטופס בעמודה ומשאיר רווח אחיד ביניהם. */
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+/* מציג כל תווית ושדה בקבוצה אנכית. */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* גורם לשדות ולכפתור לרשת את הגופן ולחשב מידות כולל מסגרת. */
+input,
+textarea,
+button {
+  box-sizing: border-box;
+  font: inherit;
+}
+
+/* נותן לשדות רוחב מלא, ריווח פנימי ומסגרת ברורה. */
+input,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #767676;
+  border-radius: 0.25rem;
+}
+
+/* מתאים את רוחב הכפתור לתוכן, מוסיף ריווח ומציג סמן לחיץ. */
+button {
+  width: fit-content;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+}
+
+/* מפריד את הודעת ההצלחה מהטופס ומדגיש אותה. */
+.success {
+  margin-top: 1rem;
+  font-weight: 700;
+}
