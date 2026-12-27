@@ -1,0 +1,57 @@
+<h3>התפריט שלנו:</h3>
+
+<div>
+    <button matButton [matMenuTriggerFor]="saladMenu">סלטים</button>
+    <mat-menu #saladMenu="matMenu">
+        <mat-list>
+            @for (item of listOfSalads; track item) {
+            <mat-list-item>{{ item }}</mat-list-item>
+            }
+        </mat-list>
+    </mat-menu>
+
+    <br>
+
+    <button matButton [matMenuTriggerFor]="appetizerMenu">מנת פתיחה</button>
+    <mat-menu #appetizerMenu="matMenu">
+        <mat-list>
+            @for (item of listOfAppetizers; track item) {
+            <mat-list-item>{{ item }}</mat-list-item>
+            }
+        </mat-list>
+    </mat-menu>
+
+    <br>
+
+    <button matButton [matMenuTriggerFor]="mainCourseMenu">מנה עיקרית</button>
+    <mat-menu #mainCourseMenu="matMenu">
+        <mat-list>
+            @for (item of listOfMainCourses; track item) {
+            <mat-list-item>{{ item }}</mat-list-item>
+            }
+        </mat-list>
+    </mat-menu>
+
+    <br>
+
+    <button matButton [matMenuTriggerFor]="sideMenu">תוספות</button>
+    <mat-menu #sideMenu="matMenu">
+        <mat-list>
+            @for (item of listOfSides; track item) {
+            <mat-list-item>{{ item }}</mat-list-item>
+            }
+        </mat-list>
+
+    </mat-menu>
+
+    <br>
+
+    <button matButton [matMenuTriggerFor]="dessertMenu">מנה אחרונה</button>
+    <mat-menu #dessertMenu="matMenu">
+        <mat-list>
+            @for (item of listOfDesserts; track item) {
+            <mat-list-item>{{ item }}</mat-list-item>
+            }
+        </mat-list>
+    </mat-menu>
+</div>

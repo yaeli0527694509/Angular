@@ -3,9 +3,10 @@ import { Component, signal } from '@angular/core';
 import { IncomesLesson8 } from './incomes-lesson8/incomes-lesson8';
 import { CustomersLesson8 } from './customers-lesson8/customers-lesson8';
 import { DirectiveLesson10 } from './directive-lesson10/directive-lesson10';
+import { CateringMenuLesson11 } from './catering-menu-lesson11/catering-menu-lesson11';
 
 @Component({
-  imports: [CustomersLesson8, IncomesLesson8, DirectiveLesson10],
+  imports: [CustomersLesson8, IncomesLesson8, DirectiveLesson10, CateringMenuLesson11],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
